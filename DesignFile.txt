@@ -1,0 +1,108 @@
+Requirement:
+User should be able to search poduct by name.
+User should be able to view and buy product.
+User should be able to add/remove product into cart.
+User should be to place order
+User should be make payment.
+User should get notificaton about product.
+
+
+Actor:
+Customer
+Admin
+System
+
+Use case:
+search product based on name
+add/remove product into shopping cart
+checkout product
+make payment
+send notification to user
+
+
+Core Class:
+Customer
+Admin
+Product
+ShoppingCart
+Payment
+Notification
+Order
+
+Class Diagram:
+Customer
+- customerId: int
+- name: String
+- email: String
+- password: String
+- searchProduct(productName: String): List<Product>
+- viewProduct(productId: int): Product
+- addToCart(product: Product): void
+- removeFromCart(product: Product): void
+- checkout(): Order
+- makePayment(order: Order, paymentDetails: PaymentDetails): boolean
+- receiveNotification(notification: Notification): void
+
+Admin
+- adminId: int
+- name: String
+- email: String
+- password: String
+- addProduct(product: Product): void
+- removeProduct(productId: int): void
+- updateProduct(product: Product): void
+- viewOrders(): List<Order>
+- sendNotification(notification: Notification): void
+
+Product
+- productId: int
+- name: String
+- description: String
+- price: double
+- stock: int
+- getDetails(): String
+- updateStock(quantity: int): void
+- isAvailable(): boolean
+
+ShoppingCart
+- cartId: int
+- customer: Customer
+- products: List<Product>
+- addProduct(product: Product): void
+- removeProduct(product: Product): void
+- viewCart(): List<Product>
+- calculateTotal(): double
+
+Order
+- orderId: int
+- customer: Customer
+- products: List<Product>
+- totalAmount: double
+- orderDate: Date
+- status: String
+- placeOrder(): boolean
+- cancelOrder(): boolean
+
+Payment
+- paymentId: int
+- order: Order
+- paymentDate: Date
+- amount: double
+- paymentMethod: String
+- processPayment(paymentDetails: PaymentDetails): boolean
+- refundPayment(): boolean
+
+Notification
+- notificationId: int
+- customer: Customer
+- message: String
+- date: Date
+- sendNotification(): void
+- viewNotifications(): List<Notification>
+
+
+
+
+
+
+
